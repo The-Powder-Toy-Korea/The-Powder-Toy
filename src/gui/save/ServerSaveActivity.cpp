@@ -92,8 +92,7 @@ ServerSaveActivity::ServerSaveActivity(std::unique_ptr<SaveInfo> newSave, OnUplo
 	AddComponent(descriptionField);
 
 	publishedCheckbox = new ui::Checkbox(ui::Point(8, 45), ui::Point((Size.X/2)-80, 16), "게시", "");
-	auto user = Client::Ref().GetAuthUser();
-	if (!(user && user->Username == save->GetUserName()))
+	if (!save->IsOwn())
 	{
 		//Save is not owned by the user, disable by default
 		publishedCheckbox->SetChecked(false);
@@ -198,8 +197,7 @@ void ServerSaveActivity::Save()
 		new ErrorMessage("오류", "파일 이름을 입력해야 합니다.");
 		return;
 	}
-	auto user = Client::Ref().GetAuthUser();
-	if (!(user && user->Username == save->GetUserName()) && publishedCheckbox->GetChecked())
+	if (!save->IsOwn() && publishedCheckbox->GetChecked())
 	{
 		new ConfirmPrompt("게시", "이 세이브는 " + save->GetUserName().FromUtf8() + "에 의해 제작되었으며, 귀하가 이것을 귀하의 이름으로 게시하려 하고 있습니다. 게시자의 허가가 있지 않다면 게시 확인 상자를 해제하십시오. 게시자의 허가가 있다면 게시해도 됩니다.", { [this] {
 			saveUpload();

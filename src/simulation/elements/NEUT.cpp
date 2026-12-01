@@ -37,7 +37,7 @@ void Element::Element_NEUT()
 	HeatConduct = 60;
 	Description = "중성자: 물질과 이상하게 상호작용합니다.";
 
-	Properties = TYPE_ENERGY|PROP_LIFE_DEC|PROP_LIFE_KILL_DEC;
+	Properties = TYPE_ENERGY | PROP_DEADLY | PROP_LIFE_DEC | PROP_LIFE_KILL_DEC;
 
 	LowPressure = IPL;
 	LowPressureTransition = NT;

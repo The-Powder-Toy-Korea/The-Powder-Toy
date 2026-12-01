@@ -132,5 +132,5 @@ TPT를 빌드하려면 [The Powder Toy 공식 위키](https://powdertoy.co.uk/Wi
 | `disable-bluescreen`  | 블루스크린 핸들러 비활성화                  |                                             |
 | `redirect`            | 출력을 stdout.txt / stderr.txt에 리다이렉트 |                                             |
 | `console`             | Windows에서 출력을 새 콘솔로 리디렉션       |                                             |
-| `cafile:CAFILE`       | 인증서 번들 경로 설정                       | `cafile:/etc/ssl/certs/ca-certificates.crt` |
-| `capath:CAPATH`       | 인증서 디렉터리 경로 설정                   | `capath:/etc/ssl/certs`                     |
+| `cafile:CAFILE`       | 인증서 번들 경로 설정(절대 경로)            | `cafile:/etc/ssl/certs/ca-certificates.crt` |
+| `capath:CAPATH`       | 인증서 디렉터리 경로 설정(절대 경로)        | `capath:/etc/ssl/certs`                     |

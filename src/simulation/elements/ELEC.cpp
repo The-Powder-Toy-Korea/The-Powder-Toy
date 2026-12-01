@@ -34,7 +34,7 @@ void Element::Element_ELEC()
 	HeatConduct = 251;
 	Description = "전자: 도체에 전류를 흐르게 하며, 중성자 및 물과 반응합니다.";
 
-	Properties = TYPE_ENERGY|PROP_LIFE_DEC|PROP_LIFE_KILL_DEC;
+	Properties = TYPE_ENERGY | PROP_DEADLY | PROP_LIFE_DEC | PROP_LIFE_KILL_DEC;
 
 	LowPressure = IPL;
 	LowPressureTransition = NT;
