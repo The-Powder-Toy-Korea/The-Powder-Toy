@@ -35,7 +35,7 @@ private:
 
 		auto request = std::make_unique<http::Request>(updateName);
 		request->Start();
-		notifyStatus("업데이트 내려받는 중");
+		notifyStatus("업데이트를 내려받는 중");
 		notifyProgress(-1);
 		while(!request->CheckDone())
 		{
@@ -71,7 +71,7 @@ private:
 			return niceNotifyError("서버에서 데이터를 반환하지 않았습니다.");
 		}
 
-		notifyStatus("업데이트 압축 해제 중");
+		notifyStatus("업데이트를 압축 해제하는 중");
 		notifyProgress(-1);
 
 		unsigned int uncompressedLength;
@@ -99,7 +99,7 @@ private:
 			return niceNotifyError(String::Build("업데이트 파일을 압축 해제할 수 없습니다: ", dstate));
 		}
 
-		notifyStatus("업데이트 적용 중");
+		notifyStatus("업데이트를 적용하는 중");
 		notifyProgress(-1);
 
 		prefs.Set("version.update", true);

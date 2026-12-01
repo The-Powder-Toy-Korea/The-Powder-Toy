@@ -42,8 +42,8 @@ std::unique_ptr<SaveFile> LocalBrowserController::TakeSave()
 void LocalBrowserController::RemoveSelected()
 {
 	StringBuilder desc;
-	desc << browserModel->GetSelected().size() << "개의 스탬프를 제거하시겠습니까?";
-	new ConfirmPrompt("Delete stamps", desc.Build(), { [this] { removeSelectedC(); } });
+	desc << browserModel->GetSelected().size() << "개의 스탬프를 삭제하시겠습니까?";
+	new ConfirmPrompt("스탬프 삭제", desc.Build(), { [this] { removeSelectedC(); } });
 }
 
 void LocalBrowserController::removeSelectedC()
@@ -58,7 +58,7 @@ void LocalBrowserController::removeSelectedC()
 		{
 			for (size_t i = 0; i < saves.size(); i++)
 			{
-				notifyStatus(String::Build("Deleting stamp [", saves[i].FromUtf8(), "] ..."));
+				notifyStatus(String::Build("스탬프 '", saves[i].FromUtf8(), "'을(를) 삭제하는 중..."));
 				Client::Ref().DeleteStamp(saves[i]);
 				notifyProgress((i + 1) * 100 / saves.size());
 			}
@@ -78,16 +78,16 @@ void LocalBrowserController::RenameSelected()
 {
 	ByteString save = browserModel->GetSelected()[0];
 
-	new TextPrompt("Rename stamp", "Enter a new name for the stamp:", "", "[new name]", false, { [this, save](const String &newName) {
+	new TextPrompt("스탬프 이름 바꾸기", "스탬프의 새 이름을 입력하십시오:", "", "새 이름", false, { [this, save](const String &newName) {
 		if (newName.length() == 0)
 		{
-			new ErrorMessage("Error renaming stamp", "You have to specify the filename.");
+			new ErrorMessage("스탬프 이름 바꾸기 오류", "파일 이름을 지정하여야 합니다.");
 			return;
 		}
 
 		if (auto error = Client::Ref().RenameStamp(save, newName.ToUtf8()))
 		{
-			new ErrorMessage("Error renaming stamp", error->FromUtf8());
+			new ErrorMessage("스탬프 이름 바꾸기 오류", error->FromUtf8());
 		}
 
 		RefreshSavesList();

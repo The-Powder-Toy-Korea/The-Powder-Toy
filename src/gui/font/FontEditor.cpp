@@ -340,7 +340,7 @@ FontEditor::FontEditor(ByteString _dataFile):
 
 	currentX += 28;
 
-	ui::Button *upButton = new ui::Button(ui::Point(currentX, baseline), ui::Point(20, 17), "UP");
+	ui::Button *upButton = new ui::Button(ui::Point(currentX, baseline), ui::Point(20, 17), "상");
 	currentX += 21;
 	upButton->SetActionCallback({ [this] { Translate(fontPixels[currentChar], 0, -1); } });
 	AddComponent(upButton);
@@ -361,14 +361,14 @@ FontEditor::FontEditor(ByteString _dataFile):
 
 	currentX += 83;
 
-	ui::Button *leftButton = new ui::Button(ui::Point(currentX, baseline), ui::Point(20, 17), "LT");
+	ui::Button *leftButton = new ui::Button(ui::Point(currentX, baseline), ui::Point(20, 17), "좌");
 	currentX += 21;
 	leftButton->SetActionCallback({ [this] { Translate(fontPixels[currentChar], -1, 0); } });
 	AddComponent(leftButton);
 
 	currentX += 21;
 
-	ui::Button *rightButton = new ui::Button(ui::Point(currentX, baseline), ui::Point(20, 17), "RT");
+	ui::Button *rightButton = new ui::Button(ui::Point(currentX, baseline), ui::Point(20, 17), "우");
 	currentX += 21;
 	rightButton->SetActionCallback({ [this] { Translate(fontPixels[currentChar], 1, 0); } });
 	AddComponent(rightButton);
@@ -406,7 +406,7 @@ FontEditor::FontEditor(ByteString _dataFile):
 	currentX += 36;
 	AddComponent(swapTextbox);
 
-	ui::Button *swapButton = new ui::Button(ui::Point(currentX, baseline), ui::Point(30, 17), "Swap");
+	ui::Button *swapButton = new ui::Button(ui::Point(currentX, baseline), ui::Point(30, 17), "교환");
 	currentX += 31;
 	swapButton->SetActionCallback({ [this, swapTextbox] {
 		auto num = swapTextbox->GetText().ToNumber<unsigned int>(Format::Hex(), true);
@@ -433,7 +433,7 @@ FontEditor::FontEditor(ByteString _dataFile):
 
 	currentX += 51;
 
-	ui::Button *downButton = new ui::Button(ui::Point(currentX, baseline), ui::Point(20, 17), "DN");
+	ui::Button *downButton = new ui::Button(ui::Point(currentX, baseline), ui::Point(20, 17), "하");
 	currentX += 21;
 	downButton->SetActionCallback({ [this] { Translate(fontPixels[currentChar], 0, 1); } });
 	AddComponent(downButton);

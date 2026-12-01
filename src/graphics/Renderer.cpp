@@ -1456,7 +1456,7 @@ const std::vector<RenderPreset> Renderer::renderModePresets = {
 		0,
 	},
 	{
-		"잔상 디스플레이이",
+		"잔상 디스플레이",
 		RENDER_EFFE | RENDER_BASC,
 		DISPLAY_PERS,
 		0,
@@ -1512,13 +1512,13 @@ const std::vector<RenderPreset> Renderer::renderModePresets = {
 		HdispLimitAuto{},
 	},
 	{
-		"Vorticity Display",
+		"와도 디스플레이",
 		RENDER_EFFE | RENDER_BASC,
 		DISPLAY_AIRW,
 		0,
 	},
 	{
-		"Destructibility Display",
+		"파괴도 디스플레이",
 		RENDER_BASC,
 		0,
 		COLOUR_DEST,
